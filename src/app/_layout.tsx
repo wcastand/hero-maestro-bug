@@ -1,16 +1,26 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import React from 'react';
-import { useColorScheme } from 'react-native';
+import "../../global.css"; // <-- file from previous step
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { Stack } from "expo-router";
+import {
+	type HeroUINativeConfig,
+	HeroUINativeProvider,
+	PortalHost,
+} from "heroui-native";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-  return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
-  );
+const config: HeroUINativeConfig = {
+	textProps: {
+		minimumFontScale: 0.5,
+		maxFontSizeMultiplier: 1.5,
+	},
+};
+
+export default function RootLayout() {
+	return (
+		<GestureHandlerRootView style={{ flex: 1 }}>
+			<HeroUINativeProvider config={config}>
+				<Stack />
+			</HeroUINativeProvider>
+		</GestureHandlerRootView>
+	);
 }

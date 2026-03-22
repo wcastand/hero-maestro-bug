@@ -1,0 +1,4 @@
+appId: com.wcastand.heromaestrobug
+---
+- launchApp
+- assertVisible: 'Welcome!'
